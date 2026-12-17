@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện nói: Hỏi đường và chỉ đường</title>
+<meta name="claude:search" content="An English speaking practice app for Vietnamese learners on asking for and giving directions, level A1–A2. A Vietnamese sentence appears, the learner says it in English, presses OK, and sees the English answer with IPA, hears it read aloud, and gets word-by-word corrections before moving on. It has a sentence mode for four dialogues and a phrase mode for key direction phrases, like a pronunciation flashcard drill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#121316);--card:light-dark(#ffffff,#1c1e23);--ink:light-dark(#16181d,#f1f1ee);--mute:light-dark(#5b606b,#a5a9b3);--line:light-dark(#e2e0d9,#30333a);--acc:light-dark(#d93d22,#ff6b4f);--accInk:#fff;--ok:light-dark(#137a3c,#4fd37f);--okBg:light-dark(#e6f5ec,#15301f);--bad:light-dark(#c02a17,#ff7a66);--badBg:light-dark(#fdeae6,#3a1a15);--soft:light-dark(#efede6,#25282e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:8px 16px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{background:#16181d;color:#fff;position:relative;overflow:hidden}
+.zebra{height:22px;background:repeating-linear-gradient(90deg,#fff 0 34px,#16181d 34px 68px)}
+.hin{max-width:980px;margin:0 auto;padding:22px 16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.05;margin:0;font-weight:700}
+.sub{color:#c9ccd3;margin:6px 0 0;font-size:15px}
+.light{display:flex;gap:7px;background:#000;padding:8px;border-radius:14px}
+.light i{width:18px;height:18px;border-radius:50%;background:#3a3a3a}
+.light i:nth-child(1){background:#ff4b2b;box-shadow:0 0 12px #ff4b2b}
+main{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;font-weight:700;font-size:17px}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.sets{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.sets button{flex:none;font-size:14px;padding:6px 12px;min-height:40px}
+.sets button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.prog{flex:1 1 220px;height:10px;background:var(--soft);border-radius:9px;overflow:hidden}
+.prog b{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.count{font-size:14px;color:var(--mute)}
+.speed{display:flex;gap:4px}
+.speed button{font-size:13px;padding:4px 10px;min-height:36px}
+.speed button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.dots button{width:34px;height:34px;min-height:34px;padding:0;font-size:13px;border-radius:50%}
+.dots .done{background:var(--okBg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.dots .cur{border-color:var(--acc);border-width:3px;font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,34px);box-shadow:0 10px 30px light-dark(#0000000f,#00000055)}
+.meta{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.who{background:var(--ink);color:var(--bg);border-radius:8px;padding:1px 9px;font-weight:700}
+.vi{font-size:clamp(22px,3.6vw,32px);line-height:1.3;font-weight:500;margin:0 0 6px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.big{font-size:18px;font-weight:700;padding:12px 22px;min-height:54px;display:inline-flex;gap:10px;align-items:center}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.rec{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 25%,transparent)}}
+@media(prefers-reduced-motion:reduce){.rec{animation:none}.prog b{transition:none}}
+.live{min-height:28px;margin:14px 0 0;color:var(--mute);font-style:italic}
+.ans{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.en{font-size:clamp(21px,3.2vw,28px);line-height:1.45;font-weight:500;margin:0}
+.en span.w{cursor:pointer;border-radius:6px;padding:0 2px;border-bottom:2px solid transparent}
+.en span.w:hover{background:var(--soft)}
+.en span.bad{color:var(--bad);background:var(--badBg);border-bottom-color:var(--bad)}
+.en span.good{border-bottom-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.ipa{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif;font-size:18px;color:var(--mute);margin:6px 0 14px}
+.wordtip{min-height:26px;font-size:15px;margin:-6px 0 12px;color:var(--acc)}
+.verdict{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px 16px;margin:16px 0}
+.verdict.ok{background:var(--okBg);color:var(--ok)}
+.verdict.no{background:var(--badBg);color:var(--bad)}
+.score{font-size:30px;font-weight:700;line-height:1}
+.verdict p{margin:0;color:var(--ink)}
+.said{font-size:15px;color:var(--mute);margin:0 0 8px}
+.said s{color:var(--bad)}
+.fix{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.fix li{background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fix li button{min-height:36px;padding:2px 10px;font-size:14px}
+.fix .ip{font-family:"Noto Sans","Segoe UI",sans-serif;color:var(--mute)}
+.ico{width:20px;height:20px;flex:none}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.skip{background:none;border:none;color:var(--mute);text-decoration:underline;font-size:14px;padding:4px}
+.end{text-align:center;padding:20px 0}
+.end h2{font-size:32px;margin:0 0 8px}
+kbd{font-family:inherit;background:var(--soft);border-radius:6px;padding:0 6px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="zebra"></div>
+  <div class="hin">
+    <div>
+      <h1>Luyện nói: Hỏi đường &amp; chỉ đường</h1>
+      <p class="sub">Asking for and giving directions · A1–A2 · 4 đoạn hội thoại</p>
+    </div>
+    <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tabS" role="tab" aria-selected="true">Luyện câu</button>
+    <button id="tabP" role="tab" aria-selected="false">Luyện cụm từ</button>
+  </div>
+  <div class="sets" id="sets"></div>
+  <div class="bar">
+    <div class="prog"><b id="progB"></b></div>
+    <span class="count" id="count"></span>
+    <div class="speed" role="group" aria-label="Tốc độ đọc">
+      <button id="spN" aria-pressed="true">Bình thường</button>
+      <button id="spS" aria-pressed="false">Chậm</button>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <p class="note" id="micNote">Cách học: đọc câu tiếng Việt → bấm <b>Bắt đầu nói</b> và nói câu tiếng Anh → bấm <b>OK</b>. Máy sẽ hiện đáp án, IPA, đọc mẫu và chỉ ra từ sai. Đạt từ 80% trở lên mới qua câu. Bấm vào từng từ tiếng Anh để nghe riêng từ đó. Phím tắt: <kbd>Enter</kbd> cho nút chính.</p>
+</main>
+<script>
+{
+const DIAL=[
+{t:'Dialogue 1: Asking the way to the airport',vi:'Hỏi đường đến sân bay',l:[
+['A',"Excuse me, I want to go to the airport, but I don't know how to get there. Can you help me?",'Xin hỏi, tôi muốn đến sân bay, nhưng tôi không biết cách đến đó. Bạn có thể giúp tôi được không?'],
+['B','Of course. The airport is quite far from here, so you should take a taxi or a bus.','Tất nhiên rồi. Sân bay khá xa nơi đây, vì vậy bạn nên đi taxi hoặc xe buýt.'],
+['A','How far is the airport from here, and can I walk there?','Sân bay cách đây bao xa và tôi có thể đi bộ đến đó không?'],
+['B',"It's about 30 kilometres away, so it's too far to walk. I think you should take a taxi.",'Nó cách đây khoảng 30 km, vì vậy quá xa để đi bộ. Tôi nghĩ bạn nên đi taxi.'],
+['A','I want to take a bus to the airport. Is there a bus stop near here?','Tôi muốn đi xe buýt đến sân bay. Có trạm xe buýt nào gần đây không?'],
+['B','Yes, there is a bus stop about 100 metres away. Go straight until you see the traffic lights.','Có, có một trạm xe buýt cách đây khoảng 100 mét. Đi thẳng cho đến khi bạn nhìn thấy đèn giao thông.'],
+['A','Should I turn right at the traffic lights and then cross the road?','Tôi có nên rẽ phải ở chỗ đèn giao thông rồi băng qua đường không?'],
+['B','Yes, turn right at the first traffic lights and cross the road at the zebra crossing.','Đúng vậy, rẽ phải ở chỗ đèn giao thông đầu tiên và băng qua đường tại vạch dành cho người đi bộ.'],
+['A','Is the bus stop opposite the hotel or next to the supermarket?','Trạm xe buýt nằm đối diện khách sạn hay bên cạnh siêu thị?'],
+['B',"It's opposite the hotel, between the bank and the supermarket. Be careful when you cross the road.",'Nó nằm đối diện khách sạn, giữa ngân hàng và siêu thị. Hãy cẩn thận khi bạn băng qua đường.']]},
+{t:'Dialogue 2: Asking the way to the pharmacy',vi:'Hỏi đường đến hiệu thuốc',l:[
+['A','Excuse me, I need to buy some medicine. Is there a pharmacy near here?','Xin hỏi, tôi cần mua một ít thuốc. Có hiệu thuốc nào gần đây không?'],
+['B','Yes, there is a pharmacy about five minutes away. You can easily get there on foot.','Có, có một hiệu thuốc cách đây khoảng 5 phút di chuyển. Bạn có thể dễ dàng đi bộ đến đó.'],
+['A','Can you tell me how to get to the pharmacy from here?','Bạn có thể chỉ cho tôi cách đi đến hiệu thuốc từ đây được không?'],
+['B','Go along this street until you see a small park between two buildings.','Đi dọc theo con đường này cho đến khi bạn nhìn thấy một công viên nhỏ nằm giữa hai tòa nhà.'],
+['A','After I go past the park, should I turn left or turn right at the corner?','Sau khi đi ngang qua công viên, tôi nên rẽ trái hay rẽ phải ở góc đường?'],
+['B','Turn left at the corner next to the bookstore, and then go straight for about 100 metres.','Rẽ trái ở góc đường cạnh hiệu sách, sau đó đi thẳng khoảng 100 mét.'],
+['A','Do I need to cross the bridge or cross the road to get to the pharmacy?','Tôi có cần đi qua cây cầu hay băng qua đường để đến hiệu thuốc không?'],
+['B',"You don't need to cross the bridge. Just cross the road at the zebra crossing and turn right.",'Bạn không cần đi qua cây cầu. Chỉ cần băng qua đường tại vạch dành cho người đi bộ rồi rẽ phải.'],
+['A','Is the pharmacy on my left, between the bank and the supermarket?','Hiệu thuốc có nằm bên trái tôi, giữa ngân hàng và siêu thị không?'],
+['B',"Yes, that's right. After you turn right, you will see the pharmacy on your left, opposite the hotel.",'Đúng vậy. Sau khi rẽ phải, bạn sẽ thấy hiệu thuốc bên trái, đối diện khách sạn.']]},
+{t:'Dialogue 3: Asking the way to the hospital',vi:'Hỏi đường đến bệnh viện',l:[
+['A',"Excuse me, I'm not feeling well, and I need to go to the hospital. Where is the nearest hospital?",'Xin hỏi, tôi cảm thấy không khỏe và cần đến bệnh viện. Bệnh viện gần nhất ở đâu?'],
+['B','The nearest hospital is at the end of Green Street, about two kilometres away from here.','Bệnh viện gần nhất nằm ở cuối đường Green, cách đây khoảng 2 km.'],
+['A','Can I walk there, or should I take a taxi?','Tôi có thể đi bộ đến đó hay tôi nên đi taxi?'],
+['B','You can walk there, but if you are not feeling well, you should take a taxi.','Bạn có thể đi bộ đến đó, nhưng nếu bạn cảm thấy không khỏe, bạn nên đi taxi.'],
+['A','If I want to walk there, can you tell me which way I should go?','Nếu tôi muốn đi bộ đến đó, bạn có thể chỉ cho tôi nên đi đường nào không?'],
+['B','Go straight for two blocks until you see the school, and then turn left at the corner.','Đi thẳng qua hai dãy phố cho đến khi bạn nhìn thấy trường học, sau đó rẽ trái ở góc đường.'],
+['A','After I turn left at the corner, do I need to cross the bridge?','Sau khi rẽ trái ở góc đường, tôi có cần đi qua cây cầu không?'],
+['B','Yes, cross the bridge and go along the road until you see the traffic lights. Then turn right.','Đúng vậy, đi qua cây cầu và đi dọc theo con đường cho đến khi bạn nhìn thấy đèn giao thông. Sau đó rẽ phải.'],
+['A','Is the hospital next to the pharmacy or opposite the big blue building?','Bệnh viện nằm cạnh hiệu thuốc hay đối diện tòa nhà lớn màu xanh?'],
+['B',"Go to the end of the street, and you will see the hospital on your right. It's next to the pharmacy and opposite the big blue building.",'Đi đến cuối con đường và bạn sẽ thấy bệnh viện bên phải. Nó nằm cạnh hiệu thuốc và đối diện tòa nhà lớn màu xanh.']]},
+{t:'Dialogue 4: Getting lost on the way to the library',vi:'Đi lạc đường khi đến thư viện',l:[
+['A',"Excuse me, I'm looking for the library, but I think I'm lost. Am I going in the right direction?",'Xin hỏi, tôi đang tìm thư viện, nhưng tôi nghĩ mình bị lạc đường. Tôi đang đi đúng hướng phải không?'],
+['B','No, you are going in the wrong direction. The library is on the other side of the park.','Không, bạn đang đi sai hướng. Thư viện nằm ở phía bên kia công viên.'],
+['A','Did I take the wrong turning when I turned right at the traffic lights?','Tôi đã rẽ nhầm đường khi rẽ phải ở chỗ đèn giao thông phải không?'],
+['B','Yes, you went the wrong way. You need to turn back and turn left at the traffic lights.','Đúng vậy, bạn đã đi sai đường. Bạn cần quay lại và rẽ trái ở chỗ đèn giao thông.'],
+['A','After I turn left, should I go straight until I see the school?','Sau khi rẽ trái, tôi có nên đi thẳng cho đến khi nhìn thấy trường học không?'],
+['B','Yes, go past the school and go along the street for about five minutes until you see a bookstore.','Đúng vậy, đi ngang qua trường học và đi dọc theo con đường khoảng 5 phút cho đến khi bạn nhìn thấy một hiệu sách.'],
+['A','When I get to the bookstore, do I need to cross the road or turn right at the corner?','Khi đến hiệu sách, tôi có cần băng qua đường hay rẽ phải ở góc đường không?'],
+['B','Turn right at the corner next to the bookstore, and then cross the road at the zebra crossing.','Rẽ phải ở góc đường cạnh hiệu sách, sau đó băng qua đường tại vạch dành cho người đi bộ.'],
+['A','Is the library between the bank and the café, opposite the park?','Thư viện có nằm giữa ngân hàng và quán cà phê, đối diện công viên không?'],
+['B',"Yes, that's right. After you cross the road, you will see the library on your right. It's only 100 metres away from the bookstore.",'Đúng vậy. Sau khi băng qua đường, bạn sẽ thấy thư viện bên phải. Nó chỉ cách hiệu sách 100 mét.']]}];
+
+const PHR=[
+{t:'Hỏi đường',l:[
+['Excuse me','Xin lỗi / Xin hỏi (để bắt chuyện)'],
+['Can you help me?','Bạn có thể giúp tôi không?'],
+["I don't know how to get there",'Tôi không biết cách đến đó'],
+['Is there a bus stop near here?','Có trạm xe buýt nào gần đây không?'],
+['Can you tell me how to get to the pharmacy?','Bạn có thể chỉ tôi cách đến hiệu thuốc không?'],
+['Where is the nearest hospital?','Bệnh viện gần nhất ở đâu?'],
+['Which way should I go?','Tôi nên đi đường nào?'],
+['How far is it from here?','Từ đây đến đó bao xa?']]},
+{t:'Đi lại & khoảng cách',l:[
+['take a taxi','đi taxi'],
+['take a bus','đi xe buýt'],
+['on foot','đi bộ'],
+['quite far from here','khá xa nơi đây'],
+['too far to walk','quá xa để đi bộ'],
+['about 30 kilometres away','cách khoảng 30 km'],
+['about 100 metres away','cách khoảng 100 mét'],
+['five minutes away','cách 5 phút'],
+['for two blocks','qua hai dãy phố']]},
+{t:'Chỉ hướng',l:[
+['go straight','đi thẳng'],
+['turn left','rẽ trái'],
+['turn right','rẽ phải'],
+['turn back','quay lại'],
+['go along this street','đi dọc theo con đường này'],
+['go past the park','đi ngang qua công viên'],
+['cross the road','băng qua đường'],
+['cross the bridge','đi qua cây cầu'],
+['until you see the traffic lights','cho đến khi bạn thấy đèn giao thông'],
+['at the zebra crossing','tại vạch dành cho người đi bộ'],
+['at the first traffic lights','ở chỗ đèn giao thông đầu tiên'],
+['Be careful when you cross the road','Hãy cẩn thận khi băng qua đường']]},
+{t:'Vị trí',l:[
+['at the corner','ở góc đường'],
+['opposite the hotel','đối diện khách sạn'],
+['next to the supermarket','bên cạnh siêu thị'],
+['between the bank and the supermarket','giữa ngân hàng và siêu thị'],
+['on my left','bên trái tôi'],
+['on your right','bên phải bạn'],
+['at the end of the street','ở cuối con đường'],
+['on the other side of the park','ở phía bên kia công viên'],
+['You will see the hospital on your right','Bạn sẽ thấy bệnh viện bên phải']]},
+{t:'Địa điểm',l:[
+['the airport','sân bay'],
+['the pharmacy','hiệu thuốc'],
+['the hospital','bệnh viện'],
+['the library','thư viện'],
+['the bookstore','hiệu sách'],
+['the supermarket','siêu thị'],
+['the bank','ngân hàng'],
+['the café','quán cà phê'],
+['the big blue building','tòa nhà lớn màu xanh']]},
+{t:'Bị lạc & sức khỏe',l:[
+["I'm lost",'Tôi bị lạc'],
+["I'm not feeling well",'Tôi cảm thấy không khỏe'],
+['buy some medicine','mua một ít thuốc'],
+['in the right direction','đúng hướng'],
+['in the wrong direction','sai hướng'],
+['take the wrong turning','rẽ nhầm đường'],
+['go the wrong way','đi sai đường']]}];
+
+const IPA={};
+`a ə|about əˈbaʊt|after ˈɑːftə|airport ˈeəpɔːt|along əˈlɒŋ|am æm|and ənd|are ɑː|at ət|away əˈweɪ|back bæk|bank bæŋk|be bi|between bɪˈtwiːn|big bɪɡ|blocks blɒks|blue bluː|bookstore ˈbʊkstɔː|bridge brɪdʒ|building ˈbɪldɪŋ|buildings ˈbɪldɪŋz|bus bʌs|but bət|buy baɪ|café ˈkæfeɪ|cafe ˈkæfeɪ|can kən|careful ˈkeəfl|corner ˈkɔːnə|course kɔːs|cross krɒs|crossing ˈkrɒsɪŋ|did dɪd|direction dəˈrekʃn|do duː|don't dəʊnt|easily ˈiːzəli|end end|excuse ɪkˈskjuːz|far fɑː|feeling ˈfiːlɪŋ|first fɜːst|five faɪv|foot fʊt|for fə|from frəm|get ɡet|go ɡəʊ|going ˈɡəʊɪŋ|green ɡriːn|help help|here hɪə|hospital ˈhɒspɪtl|hotel həʊˈtel|how haʊ|i aɪ|i'm aɪm|if ɪf|in ɪn|is ɪz|it ɪt|it's ɪts|just dʒʌst|kilometres ˈkɪləmiːtəz|know nəʊ|left left|library ˈlaɪbrəri|lights laɪts|looking ˈlʊkɪŋ|lost lɒst|me mi|medicine ˈmedsn|metres ˈmiːtəz|minutes ˈmɪnɪts|my maɪ|near nɪə|nearest ˈnɪərɪst|need niːd|next nekst|no nəʊ|not nɒt|of əv|on ɒn|only ˈəʊnli|opposite ˈɒpəzɪt|or ɔː|other ˈʌðə|park pɑːk|past pɑːst|pharmacy ˈfɑːməsi|quite kwaɪt|right raɪt|road rəʊd|school skuːl|see siː|should ʃʊd|side saɪd|small smɔːl|so səʊ|some səm|stop stɒp|straight streɪt|street striːt|supermarket ˈsuːpəmɑːkɪt|take teɪk|taxi ˈtæksi|tell tel|that ðæt|that's ðæts|the ðə|then ðen|there ðeə|think θɪŋk|this ðɪs|to tə|too tuː|traffic ˈtræfɪk|turn tɜːn|turned tɜːnd|turning ˈtɜːnɪŋ|two tuː|until ənˈtɪl|walk wɔːk|want wɒnt|way weɪ|well wel|went went|when wen|where weə|which wɪtʃ|will wɪl|with wɪð|wrong rɒŋ|yes jes|you juː|your jɔː|zebra ˈzebrə|30 ˈθɜːti|thirty ˈθɜːti|100 wʌn ˈhʌndrəd|one wʌn|hundred ˈhʌndrəd|cannot ˈkænɒt|us ʌs|we wiː`.split('|').forEach(p=>{const i=p.indexOf(' ');IPA[p.slice(0,i)]=p.slice(i+1)});
+const STRONG={a:'eɪ',and:'ænd',are:'ɑː',at:'æt',but:'bʌt',can:'kæn',for:'fɔː',from:'frɒm',of:'ɒv',some:'sʌm',the:'ðiː',to:'tuː',me:'miː',be:'biː'};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WORD=/^[\p{L}\p{N}'’]+$/u;
+const toks=s=>s.match(/[\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+/gu)||[];
+const low=w=>w.toLowerCase().replace(/’/g,"'");
+
+function sentIPA(s){
+  const ws=toks(s).filter(t=>WORD.test(t)).map(low);
+  return '/'+ws.map((w,i)=>{
+    if(w==='the'&&/^[aeiou]/.test(ws[i+1]||''))return 'ði';
+    if(w==='to'&&/^[aeiou]/.test(ws[i+1]||''))return 'tu';
+    if(i===ws.length-1&&STRONG[w])return STRONG[w];
+    return IPA[w]||w;
+  }).join(' ')+'/';
+}
+const wordIPA=w=>{w=low(w);return '/'+(STRONG[w]||IPA[w]||w)+'/'};
+
+/* ---------- normalising speech for comparison ---------- */
+const CONTR={"don't":'do not',"it's":'it is',"i'm":'i am',"that's":'that is',"didn't":'did not',"can't":'cannot',"you're":'you are',"i'll":'i will',"you'll":'you will',"there's":'there is',"isn't":'is not',"doesn't":'does not',"what's":'what is',"where's":'where is',"he's":'he is',"she's":'she is',"we're":'we are',"they're":'they are',"let's":'let us',dont:'do not',im:'i am',thats:'that is',didnt:'did not'};
+const SPELL={kilometers:'kilometres',kilometer:'kilometres',kilometre:'kilometres',km:'kilometres',kms:'kilometres',meters:'metres',meter:'metres',metre:'metres','café':'cafe',ok:'okay',taxis:'taxis'};
+const ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+function n2w(n){if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:'');if(n<1000)return ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+n2w(n%100):'');return String(n)}
+function normWord(w){
+  w=low(w);
+  if(CONTR[w])return CONTR[w].split(' ');
+  if(/^\d+$/.test(w))return n2w(+w).split(' ');
+  return [SPELL[w]||w];
+}
+const MERGE=[['book','store','bookstore'],['super','market','supermarket'],['air','port','airport'],['a','hundred','one hundred']];
+function normList(arr){
+  for(let i=0;i<arr.length-1;i++)for(const [a,b,c] of MERGE)if(arr[i]===a&&arr[i+1]===b){arr.splice(i,2,...c.split(' '))}
+  return arr;
+}
+function normSpoken(s){return normList(toks(s).filter(t=>WORD.test(t)).flatMap(normWord))}
+
+function align(a,b){ // a: target tokens, b: spoken tokens -> ops
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ops=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ops.push(['=',i,j]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){ops.push(['-',i]);i++}else{ops.push(['+',null,j]);j++}}
+  while(i<n)ops.push(['-',i++]);while(j<m)ops.push(['+',null,j++]);
+  return ops;
+}
+
+/* ---------- state ---------- */
+const KEY='luyen-noi-hoi-duong-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const done=new Set(saved.done||[]);
+let S={mode:'s',set:0,idx:0,rate:'n'};
+let phase='ask',attempts=0,result=null,listening=false,finals=[],partial='',noMic=false;
+
+function items(){
+  if(S.mode==='s'){const d=DIAL[S.set];return d.l.map((x,i)=>({id:`s${S.set}-${i}`,who:x[0],en:x[1],vi:x[2],tag:d.t}))}
+  return PHR[S.set].l.map((x,i)=>({id:`p${S.set}-${i}`,en:x[0],vi:x[1],tag:'Cụm từ · '+PHR[S.set].t}));
+}
+function store(){try{localStorage.setItem(KEY,JSON.stringify({done:[...done],S}))}catch(e){}window.claude?.hot?.snapshot?.(()=>({S}))}
+
+/* ---------- voice ---------- */
+let voices=[],tts=null;
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+const pickV=()=>voices.find(v=>v.lang==='en-GB'&&/Google|Natural|Online/i.test(v.name))||voices.find(v=>v.lang==='en-GB')||voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+async function say(text,slow){
+  const rate=slow||S.rate==='s'?0.7:0.95;
+  const v=pickV();
+  if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=rate;speechSynthesis.speak(u);return}catch(e){}}
+  if(tts){try{await tts.speak(text,{language:'en',rate:Math.max(.7,rate)})}catch(e){}}
+}
+
+/* ---------- microphone ---------- */
+let dict=null,rec=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+function micAvailable(){return !noMic&&(dict||SR)}
+function startMic(){
+  finals=[];partial='';
+  try{speechSynthesis.cancel()}catch(e){}
+  if(dict){
+    listening=true;
+    dict.start().catch(e=>{const c=e&&(e.code||e.message||e);if(/not_granted/.test(c)){dict=null;if(!SR)noMic=true}listening=false;render()});
+  }else if(SR){
+    try{
+      rec=new SR();rec.lang='en-GB';rec.interimResults=true;rec.continuous=true;
+      rec.onresult=e=>{const f=[];let p='';for(const r of e.results){if(r.isFinal)f.push(r[0].transcript);else p+=r[0].transcript}finals=f;partial=p;showLive()};
+      rec.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){SR=null;if(!dict)noMic=true;listening=false;render()}};
+      rec.onend=()=>{if(listening&&rec){try{rec.start()}catch(e){}}};
+      rec.start();listening=true;
+    }catch(e){SR=null;noMic=!dict;listening=false}
+  }
+  render();
+}
+async function stopMic(){
+  if(!listening)return;
+  listening=false;
+  if(dict){try{await dict.stop()}catch(e){}}
+  else if(rec){const r=rec;rec=null;await new Promise(res=>{r.onend=res;try{r.stop()}catch(e){res()}setTimeout(res,1200)})}
+}
+function showLive(){const el=$('live');if(el)el.textContent=(finals.join(' ')+' '+partial).trim()||'Đang nghe… hãy nói câu tiếng Anh.'}
+
+/* ---------- checking ---------- */
+function check(said){
+  const it=items()[S.idx];
+  const disp=toks(it.en);
+  const tgt=[],owner=[];
+  disp.forEach((t,di)=>{if(WORD.test(t))normWord(t).forEach(x=>{tgt.push(x);owner.push(di)})});
+  normList(tgt); // merges never change target here
+  const sp=normSpoken(said);
+  const ops=align(tgt,sp);
+  const badDisp=new Set();let hit=0;
+  ops.forEach(o=>{if(o[0]==='=')hit++;else if(o[0]==='-')badDisp.add(owner[o[1]])});
+  const score=tgt.length?Math.round(hit/tgt.length*100):0;
+  // build corrections
+  const fixes=[];let del=[],ins=[];
+  const flush=()=>{if(!del.length&&!ins.length)return;
+    const right=[...new Set(del.map(i=>owner[i]))].map(di=>disp[di]).join(' ');
+    const wrong=ins.map(j=>sp[j]).join(' ');
+    if(del.length&&ins.length)fixes.push({k:'sub',wrong,right});
+    else if(del.length)fixes.push({k:'miss',right});
+    else fixes.push({k:'extra',wrong});
+    del=[];ins=[]};
+  ops.forEach(o=>{if(o[0]==='='){flush()}else if(o[0]==='-')del.push(o[1]);else ins.push(o[2])});flush();
+  const spokenMarked=ops.filter(o=>o[0]!=='-').map(o=>o[0]==='+'?`<s>${esc(sp[o[2]])}</s>`:esc(sp[o[2]])).join(' ');
+  return {said,score,badDisp,fixes,spokenMarked,empty:!sp.length};
+}
+
+/* ---------- actions ---------- */
+async function pressOK(){
+  const wasMic=listening||finals.length||partial;
+  await stopMic();
+  attempts++;
+  const said=(finals.join(' ')+' '+partial).trim();
+  result=micAvailable()||wasMic?check(said):{manual:true};
+  if(result.score>=80){const it=items()[S.idx];done.add(it.id);store()}
+  phase='ans';render();
+  say(items()[S.idx].en);
+}
+function retry(){result=null;phase='ask';render();if(micAvailable())startMic()}
+function next(){
+  const n=items().length;
+  attempts=0;result=null;phase='ask';
+  if(S.idx<n-1){S.idx++}else{phase='end'}
+  store();render();
+}
+function selfPass(){done.add(items()[S.idx].id);store();next()}
+function go(i){stopMic();S.idx=i;attempts=0;result=null;phase='ask';store();render()}
+function setMode(m){stopMic();S.mode=m;S.set=0;S.idx=0;attempts=0;phase='ask';result=null;store();render()}
+function setSet(k){stopMic();S.set=k;S.idx=firstUndone();attempts=0;phase='ask';result=null;store();render()}
+function firstUndone(){const it=items();const i=it.findIndex(x=>!done.has(x.id));return i<0?0:i}
+
+/* ---------- render ---------- */
+const ICO={
+ mic:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ spk:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ ok:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+ nx:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+
+function render(){
+  $('tabS').setAttribute('aria-selected',S.mode==='s');$('tabP').setAttribute('aria-selected',S.mode==='p');
+  $('spN').setAttribute('aria-pressed',S.rate!=='s');$('spS').setAttribute('aria-pressed',S.rate==='s');
+  const sets=S.mode==='s'?DIAL.map((d,i)=>`Bài ${i+1}: ${d.vi}`):PHR.map(p=>p.t);
+  $('sets').innerHTML=sets.map((t,i)=>`<button data-set="${i}" aria-pressed="${i===S.set}">${esc(t)}</button>`).join('');
+  const it=items(),n=it.length,nd=it.filter(x=>done.has(x.id)).length;
+  $('progB').style.width=(nd/n*100)+'%';
+  $('count').textContent=`Đã đạt ${nd}/${n} ${S.mode==='s'?'câu':'cụm từ'}`;
+  $('dots').innerHTML=it.map((x,i)=>`<button data-go="${i}" class="${done.has(x.id)?'done':''} ${i===S.idx&&phase!=='end'?'cur':''}" aria-label="${S.mode==='s'?'Câu':'Cụm'} ${i+1}${done.has(x.id)?' (đã đạt)':''}">${i+1}</button>`).join('');
+  const c=$('card');
+  if(phase==='end'){
+    const more=S.mode==='s'?DIAL.length:PHR.length;
+    c.innerHTML=`<div class="end"><h2>Hoàn thành!</h2><p>Bạn đã đạt ${nd}/${n} ${S.mode==='s'?'câu của':'cụm từ trong nhóm'} “${esc(sets[S.set])}”.</p><div class="actions" style="justify-content:center">
+      <button class="big" id="again">Luyện lại từ đầu</button>${S.set<more-1?`<button class="big pri" id="nextSet">${S.mode==='s'?'Sang bài':'Sang nhóm'} tiếp theo ${ICO.nx}</button>`:''}</div></div>`;
+    return;
+  }
+  const x=it[S.idx];
+  const mic=micAvailable();
+  let h=`<div class="meta">${x.who?`<span class="who">${x.who}</span>`:''}<span>${esc(x.tag)}</span><span>· ${S.mode==='s'?'Câu':'Cụm'} ${S.idx+1}/${n}</span>${done.has(x.id)?'<span style="color:var(--ok)">· đã đạt</span>':''}</div>
+  <p class="vi">${esc(x.vi)}</p><p class="hint">Hãy nói ${S.mode==='s'?'câu':'cụm từ'} này bằng tiếng Anh.</p>`;
+  if(phase==='ask'){
+    if(listening)h+=`<div class="actions"><button class="big pri rec" id="okB">${ICO.ok} OK – nói xong</button></div><p class="live" id="live"></p>`;
+    else if(mic)h+=`<div class="actions"><button class="big pri" id="micB">${ICO.mic} Bắt đầu nói</button></div><p class="live">Bấm nút, nói câu tiếng Anh, rồi bấm OK.</p>`;
+    else h+=`<div class="actions"><button class="big pri" id="okB">${ICO.ok} OK – nói xong</button></div><p class="live">Máy không bật được micro ở đây, nên bạn tự nói to rồi bấm OK để xem đáp án và tự so sánh.</p>`;
+  }else{
+    const r=result||{};
+    const en=toks(x.en).map((t,i)=>WORD.test(t)?`<span class="w ${r.badDisp?(r.badDisp.has(i)?'bad':'good'):''}" data-w="${esc(t)}" tabindex="0" role="button">${esc(t)}</span>`:esc(t)).join('');
+    h+=`<div class="ans"><p class="en">${en}</p><p class="ipa">${esc(sentIPA(x.en))}</p><p class="wordtip" id="wtip"></p>
+    <div class="actions"><button id="hear">${ICO.spk} Nghe lại</button><button id="hearS">${ICO.spk} Nghe chậm</button></div>`;
+    if(r.manual){
+      h+=`<div class="verdict no" style="background:var(--soft);color:var(--ink)"><p>So sánh với đáp án: nếu bạn nói chưa đúng, hãy nghe lại và nói lại cho chuẩn rồi mới qua câu.</p></div>
+      <div class="actions"><button class="big" id="retryB">${ICO.mic} Nói lại</button><button class="big go" id="selfB">Mình nói đúng rồi ${ICO.nx}</button></div>`;
+    }else{
+      const pass=r.score>=80;
+      const endTip=r.fixes.some(f=>/[stdkpz]$|ed$/.test(f.right||''))?' Chú ý đọc rõ <b>âm cuối</b> (/s/, /t/, /d/, /k/…), người Việt hay bỏ âm này.':'';
+      h+=`<div class="verdict ${pass?'ok':'no'}"><span class="score">${r.score}%</span><p>${r.empty?'Máy chưa nghe thấy bạn nói gì. Hãy nói to, rõ và gần micro hơn nhé.':pass?(r.score===100?'Xuất sắc! Bạn nói đúng hết.':'Tốt lắm! Bạn đã đạt, xem lại các từ tô đỏ cho chuẩn hơn.'):'Chưa đạt (cần từ 80%). Nghe mẫu, đọc lại các từ tô đỏ rồi nói lại nhé.'+endTip}</p></div>`;
+      if(!r.empty)h+=`<p class="said">Máy nghe được: “${r.spokenMarked||'…'}”</p>`;
+      if(r.fixes.length)h+=`<ul class="fix">${r.fixes.map(f=>f.k==='sub'?`<li>Bạn nói <b style="color:var(--bad)">${esc(f.wrong)}</b> → đúng là <b>${esc(f.right)}</b> <span class="ip">${esc(sentIPA(f.right))}</span><button data-say="${esc(f.right)}">${ICO.spk} Nghe</button></li>`:f.k==='miss'?`<li>Thiếu / chưa rõ: <b>${esc(f.right)}</b> <span class="ip">${esc(sentIPA(f.right))}</span><button data-say="${esc(f.right)}">${ICO.spk} Nghe</button></li>`:`<li>Thừa từ: <b style="color:var(--bad)">${esc(f.wrong)}</b></li>`).join('')}</ul>`;
+      h+=`<div class="actions">${pass?`<button class="big go" id="nextB">${S.idx<n-1?'Câu tiếp theo':'Hoàn thành'} ${ICO.nx}</button><button id="retryB">${ICO.mic} Nói lại</button>`:`<button class="big pri" id="retryB">${ICO.mic} Nói lại</button>${attempts>=3?`<button class="skip" id="skipB">Bỏ qua câu này (chưa tính là đạt)</button>`:''}`}</div>`;
+    }
+    h+=`</div>`;
+  }
+  c.innerHTML=h;
+  if(listening)showLive();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-w]');if(!b)return;
+  const id=b.id;
+  if(id==='micB')return startMic();
+  if(id==='okB')return pressOK();
+  if(id==='retryB')return retry();
+  if(id==='nextB')return next();
+  if(id==='skipB')return next();
+  if(id==='selfB')return selfPass();
+  if(id==='hear')return say(items()[S.idx].en);
+  if(id==='hearS')return say(items()[S.idx].en,true);
+  if(id==='tabS')return setMode('s');
+  if(id==='tabP')return setMode('p');
+  if(id==='spN'||id==='spS'){S.rate=id==='spS'?'s':'n';store();return render()}
+  if(id==='again'){S.idx=0;phase='ask';attempts=0;return render()}
+  if(id==='nextSet')return setSet(S.set+1);
+  if(b.dataset.set)return setSet(+b.dataset.set);
+  if(b.dataset.go)return go(+b.dataset.go);
+  if(b.dataset.say)return say(b.dataset.say);
+  if(b.dataset.w){const w=b.dataset.w;const t=$('wtip');if(t)t.textContent=`${w}  ${wordIPA(w)}`;say(w,true)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.dataset?.w){e.preventDefault();e.target.click();return}
+  if(e.key!=='Enter'||e.target.closest('button'))return;
+  const b=$('okB')||$('micB')||$('nextB')||$('retryB')||$('nextSet');
+  if(b){e.preventDefault();b.click()}
+});
+
+function start(d){
+  if(saved.S)Object.assign(S,saved.S);
+  if(d&&d.S)Object.assign(S,d.S);
+  const max=S.mode==='s'?DIAL.length:PHR.length;if(!(S.set<max))S.set=0;
+  if(!(S.idx<items().length))S.idx=0;
+  render();
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+
+(async()=>{
+  try{const d=await window.claude?.use?.('dictation');if(d){dict=d;noMic=false;
+    d.onPartial?.(({text})=>{partial=text;showLive()});
+    d.onFinal?.(({text})=>{finals.push(text);partial='';showLive()});
+    d.onState?.(({state})=>{if(state==='idle'&&listening){/* stopped by viewer or page hidden */}});
+    if(phase==='ask'&&!listening)render();}}catch(e){}
+})();
+(async()=>{try{tts=await window.claude?.use?.('tts')}catch(e){}})();
+}
+</script>
+</body>
+</html>
